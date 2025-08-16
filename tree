@@ -1,0 +1,7 @@
+conda install -c bioconda mafft clustalo iqtree fasttree raxml
+# Multiple Sequence Alignment (MSA)
+mafft --auto sequences.fasta > aligned.fasta
+# Build the Phylogenetic Tree
+iqtree -s aligned.fasta -m MFP -bb 1000 -alrt 1000
+raxmlHPC -s aligned.fasta -n mytree -m GTRGAMMA -p 12345 -# 100
+FastTree -nt aligned.fasta > tree.nwk
